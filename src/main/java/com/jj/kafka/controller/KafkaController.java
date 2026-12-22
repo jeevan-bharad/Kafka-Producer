@@ -20,6 +20,7 @@ public class KafkaController {
     @PostMapping("/add-course")
     public ResponseEntity<String> addCourse(@RequestBody Course course)
     {
+        
        return new ResponseEntity<>(kafkaService.sendMessage(course), HttpStatus.OK);
     }
 }
